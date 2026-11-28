@@ -1,0 +1,11 @@
+bin/
+profile.txt
+*.o
+*.log
+
+# Illustrations de personnages : gardees en local, non publiees (droits d auteur).
+# Le jeu fonctionne sans elles : visuals.c verifie leur presence avant de les charger.
+assets/art/crew.png
+assets/art/lucy-v2.png
+assets/art/david-v2.png
+assets/art/rebecca-v2.png

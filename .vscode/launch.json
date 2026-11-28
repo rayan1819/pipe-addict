@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "Pipe Addict : compiler et jouer",
+    "type": "cppdbg",
+    "request": "launch",
+    "program": "${workspaceFolder}/bin/PipeAddict.exe",
+    "args": [],
+    "cwd": "${workspaceFolder}",
+    "stopAtEntry": false,
+    "externalConsole": false,
+    "MIMode": "gdb",
+    "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+    "preLaunchTask": "Pipe Addict : compiler"
+  }]
+}

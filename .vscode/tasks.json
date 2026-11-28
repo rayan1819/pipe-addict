@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Pipe Addict : compiler", "type": "shell", "command": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1"], "options": {"cwd": "${workspaceFolder}"}, "group": {"kind": "build", "isDefault": true}, "problemMatcher": "$gcc"},
+    {"label": "Pipe Addict : jouer", "type": "shell", "command": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1", "-Run"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": "$gcc"},
+    {"label": "Pipe Addict : tester", "type": "shell", "command": "powershell", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1", "-Test"], "options": {"cwd": "${workspaceFolder}"}, "group": "test", "problemMatcher": "$gcc"}
+  ]
+}

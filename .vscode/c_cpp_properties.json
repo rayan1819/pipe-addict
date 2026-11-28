@@ -1,0 +1,1 @@
+{"configurations":[{"name":"Windows GCC","compilerPath":"C:/msys64/ucrt64/bin/gcc.exe","includePath":["${workspaceFolder}/src","${workspaceFolder}/vendor/include"],"cStandard":"c11","intelliSenseMode":"windows-gcc-x64"}],"version":4}
