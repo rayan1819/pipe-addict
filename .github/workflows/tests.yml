@@ -1,0 +1,32 @@
+# Compile et lance les tests du moteur a chaque push et a chaque Pull Request.
+# Le moteur (game.c, story.c) ne depend pas de raylib : les tests tournent sans fenetre.
+name: Tests
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests du moteur (sans avertissement autorise)
+        run: |
+          mkdir -p bin
+          gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 -Isrc tests/test_game.c src/game.c -o bin/test_game
+          ./bin/test_game
+
+      - name: Tests de progression (tutoriel, campagne, bilan)
+        run: |
+          gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 -Isrc tests/test_story.c src/story.c src/game.c -o bin/test_story
+          ./bin/test_story
+
+      - name: Tests sous AddressSanitizer et UBSan
+        run: |
+          gcc -std=c11 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_game.c src/game.c -o bin/test_game_asan
+          ./bin/test_game_asan
+          gcc -std=c11 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_story.c src/story.c src/game.c -o bin/test_story_asan
+          ./bin/test_story_asan
