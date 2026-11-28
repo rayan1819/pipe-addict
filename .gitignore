@@ -1,4 +1,4 @@
-bin/
+/bin/
 profile.txt
 *.o
 *.log
